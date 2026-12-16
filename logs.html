@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>日志查看 - Flow2API Token Updater</title>
+    <title data-i18n="logsPageTitle">日志查看 - Flow2API Token Updater</title>
     <style>
         * {
             margin: 0;
@@ -149,21 +149,22 @@
 </head>
 <body>
     <div class="header">
-        <h1>📋 日志查看</h1>
+        <h1 data-i18n="logsHeading">📋 日志查看</h1>
         <div class="actions">
-            <button class="btn-refresh" id="refreshBtn">🔄 刷新</button>
-            <button class="btn-clear" id="clearBtn">🗑️ 清空</button>
-            <button class="btn-back" id="backBtn">← 返回</button>
+            <button class="btn-refresh" id="refreshBtn" data-i18n="refreshBtn">🔄 刷新</button>
+            <button class="btn-clear" id="clearBtn" data-i18n="clearBtn">🗑️ 清空</button>
+            <button class="btn-back" id="backBtn" data-i18n="backBtn">← 返回</button>
         </div>
     </div>
 
     <div class="logs-container" id="logsContainer">
         <div class="empty-state">
             <div class="empty-state-icon">📝</div>
-            <div>加载中...</div>
+            <div data-i18n="loading">加载中...</div>
         </div>
     </div>
 
+    <script src="i18n.js"></script>
     <script src="logs.js"></script>
 </body>
 </html>
