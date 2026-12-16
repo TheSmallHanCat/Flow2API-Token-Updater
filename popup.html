@@ -17,10 +17,29 @@
             font-size: 14px;
             color: #333;
         }
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
         h1 {
             font-size: 18px;
-            margin-bottom: 16px;
+            margin: 0;
             color: #1a73e8;
+        }
+        .lang-toggle {
+            flex: 0 0 auto;
+            padding: 4px 10px;
+            font-size: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            background: #f8f9fa;
+            color: #3c4043;
+            cursor: pointer;
+        }
+        .lang-toggle:hover {
+            background: #e8eaed;
         }
         .form-group {
             margin-bottom: 16px;
@@ -150,40 +169,43 @@
     </style>
 </head>
 <body>
-    <h1>🔄 Flow2API Token Updater</h1>
-    <div class="sync-state" id="lastSync">正在读取同步状态...</div>
+    <div class="header-row">
+        <h1>🔄 Flow2API Token Updater</h1>
+        <button type="button" class="lang-toggle" id="langToggleBtn">EN</button>
+    </div>
+    <div class="sync-state" id="lastSync" data-i18n="loadingSyncState">正在读取同步状态...</div>
 
     <div class="form-group">
-        <label for="apiUrl">连接接口</label>
+        <label for="apiUrl" data-i18n="apiUrlLabel">连接接口</label>
         <input type="text" id="apiUrl" placeholder="http://127.0.0.1:8000/api/plugin/update-token">
-        <div class="hint">从Flow2API管理后台的"插件连接配置"中复制</div>
+        <div class="hint" data-i18n="apiUrlHint">从Flow2API管理后台的"插件连接配置"中复制</div>
     </div>
 
     <div class="form-group">
-        <label for="connectionToken">连接Token</label>
-        <input type="password" id="connectionToken" placeholder="输入连接Token" autocomplete="off">
-        <div class="hint">仅保存在当前浏览器，不会通过Chrome同步</div>
+        <label for="connectionToken" data-i18n="connectionTokenLabel">连接Token</label>
+        <input type="password" id="connectionToken" placeholder="输入连接Token" data-i18n-placeholder="connectionTokenPlaceholder" autocomplete="off">
+        <div class="hint" data-i18n="connectionTokenHint">仅保存在当前浏览器，不会通过Chrome同步</div>
     </div>
 
     <div class="form-group">
-        <label for="loginAccount">Google账号</label>
+        <label for="loginAccount" data-i18n="loginAccountLabel">Google账号</label>
         <input type="email" id="loginAccount" placeholder="name@example.com" required>
-        <div class="hint">用于稳定更新同一账号，避免Cookie变化后被识别为新账号</div>
+        <div class="hint" data-i18n="loginAccountHint">用于稳定更新同一账号，避免Cookie变化后被识别为新账号</div>
     </div>
 
     <div class="form-group">
-        <label for="refreshInterval">刷新间隔（分钟）</label>
+        <label for="refreshInterval" data-i18n="refreshIntervalLabel">刷新间隔（分钟）</label>
         <input type="number" id="refreshInterval" value="60" min="1" max="1440">
-        <div class="hint">建议设置为60分钟（1小时）</div>
+        <div class="hint" data-i18n="refreshIntervalHint">建议设置为60分钟（1小时）</div>
     </div>
 
     <div class="button-group">
-        <button class="btn-primary" id="saveBtn">保存配置</button>
-        <button class="btn-secondary" id="testBtn">立即测试</button>
+        <button class="btn-primary" id="saveBtn" data-i18n="saveBtn">保存配置</button>
+        <button class="btn-secondary" id="testBtn" data-i18n="testBtn">立即测试</button>
     </div>
 
     <div class="button-group">
-        <button class="btn-secondary" id="logsBtn" style="width: 100%;">📋 查看日志</button>
+        <button class="btn-secondary" id="logsBtn" style="width: 100%;" data-i18n="logsBtn">📋 查看日志</button>
     </div>
 
     <div class="status" id="status"></div>
@@ -191,13 +213,14 @@
     <div class="divider"></div>
 
     <div class="info-section">
-        <strong>📌 使用说明：</strong><br>
-        1. 在Flow2API管理后台获取连接接口和Token<br>
-        2. 填写配置并保存<br>
-        3. 填写当前Flow账号邮箱，确保持续更新同一账号<br>
-        4. 插件将定时同步新版Flow登录态到Flow2API系统
+        <strong data-i18n="usageTitle">📌 使用说明：</strong><br>
+        <span data-i18n="usageStep1">1. 在Flow2API管理后台获取连接接口和Token</span><br>
+        <span data-i18n="usageStep2">2. 填写配置并保存</span><br>
+        <span data-i18n="usageStep3">3. 填写当前Flow账号邮箱，确保持续更新同一账号</span><br>
+        <span data-i18n="usageStep4">4. 插件将定时同步新版Flow登录态到Flow2API系统</span>
     </div>
 
+    <script src="i18n.js"></script>
     <script src="popup.js"></script>
 </body>
 </html>
